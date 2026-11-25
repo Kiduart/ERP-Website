@@ -24,6 +24,7 @@ import { buildBreadcrumbSchema } from "@/lib/seoSchemas";
 import { useToast } from "@/hooks/use-toast";
 import { useState, type FormEvent } from "react";
 import { FormGuide } from "@/components/kidu/FormGuide";
+import { BuiltByTrevyk } from "@/components/common/BuiltByTrevyk";
 import { Link } from "wouter";
 type ContactFormState = {
   name: string;
@@ -301,6 +302,9 @@ export default function Contact() {
                     <p className="ml-6 text-sm text-brand-navy/70">
                       {CONTACT_LOCATION}
                     </p>
+                    <div className="ml-6 mt-3">
+                      <BuiltByTrevyk variant="note" />
+                    </div>
                   </div>
                   <div>
                     <h4 className="mb-1 flex items-center gap-2 font-bold text-brand-navy">
@@ -505,6 +509,14 @@ export default function Contact() {
               >
                 About KIDUART
               </Link>
+              <a
+                href="https://www.trevyk.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-brand-beige transition-colors hover:border-white/45"
+              >
+                Built by Trevyk
+              </a>
             </div>
           </div>
         </div>

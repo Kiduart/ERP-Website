@@ -14,8 +14,9 @@ import {
 } from "@/lib/contact";
 import { useState, type FormEvent } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { BuiltByTrevyk, TREVYK_URL } from "@/components/common/BuiltByTrevyk";
 
-type FooterLink = { label: string; href: string; soon?: boolean };
+type FooterLink = { label: string; href: string; soon?: boolean; external?: boolean };
 
 const NAV_COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
@@ -35,6 +36,7 @@ const NAV_COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "About Us", href: "/about" },
       { label: "Contact Us", href: "/contact" },
       { label: "Careers", href: "/careers" },
+      { label: "Trevyk Technologies", href: TREVYK_URL, external: true },
       { label: "Customer Stories", href: "/stories", soon: true },
       { label: "KIDUORBIT AI", href: "/kiduorbit", soon: true },
     ],
@@ -321,8 +323,14 @@ export function Footer() {
               <ul className="space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    {link.href.endsWith(".xml") ? (
-                      <a href={link.href} className={navLinkClass}>
+                    {link.external || link.href.endsWith(".xml") ? (
+                      <a
+                        href={link.href}
+                        className={navLinkClass}
+                        {...(link.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
                         <span className="center-gradient-underline">
                           {link.label}
                         </span>
@@ -349,9 +357,15 @@ export function Footer() {
         </p>
         <div className="page-shell relative z-10">
           <div className="flex flex-col gap-4 border-t border-brand-navy/[0.1] py-6 text-sm text-brand-navy/[0.65] sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              &copy; {new Date().getFullYear()} KIDUART Inc. All rights
-              reserved.
+            <p className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1">
+              <span>
+                &copy; {new Date().getFullYear()} KIDUART Inc. All rights
+                reserved.
+              </span>
+              <span className="hidden text-brand-navy/25 sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <BuiltByTrevyk />
             </p>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tracking-wide text-brand-navy/[0.7]">
               {CLOSING_LINE.map((part, index) => (

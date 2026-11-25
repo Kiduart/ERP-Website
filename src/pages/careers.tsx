@@ -6,6 +6,7 @@ import { bannerAltFromSrc, heroImgProps, IMAGE_DIMENSIONS } from "@/lib/imageSeo
 import { Stagger } from "@/components/ui/Stagger";
 import { PageTransition, SectionReveal } from "@/components/ui/PageTransition";
 import { CtaSection } from "@/components/ui/CtaSection";
+import { BuiltByTrevyk } from "@/components/common/BuiltByTrevyk";
 import { BackgroundBlobs } from "@/components/animations/BackgroundBlobs";
 import { FloatingIcons } from "@/components/animations/FloatingIcons";
 import { BookOpen, Code2, LayoutTemplate, Rocket, TrendingUp } from "lucide-react";
@@ -90,6 +91,7 @@ export default function Careers({
             <p className="mt-6 text-[clamp(1rem,0.96rem+0.2vw,1.08rem)] leading-7 text-brand-navy/65">
               {hero.body}
             </p>
+            <BuiltByTrevyk variant="note" className="mt-4" />
           </SectionReveal>
 
           <SectionReveal delay={0.08} className="flex justify-center lg:justify-end">

@@ -11,6 +11,11 @@ export const organizationSchema: JsonLd = {
   logo: LOGO_URL,
   description:
     "School ERP software and school management system for Indian schools  admissions, online fee management, attendance tracking, and parent communication",
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Trevyk Technologies",
+    url: "https://www.trevyk.in",
+  },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",

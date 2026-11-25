@@ -29,6 +29,7 @@ import {
 import { Link } from "wouter";
 import { useState } from "react";
 import type { GetStaticProps } from "next";
+import { BuiltByTrevyk } from "@/components/common/BuiltByTrevyk";
 
 type AboutProps = {
   totals: typeof MATRIX_TOTALS;
@@ -166,6 +167,7 @@ export default function About({
                 {CONTACT_LOCATION}. Demos, rollout, and support run with the
                 same team that ships the product.
               </p>
+              <BuiltByTrevyk variant="note" className="mt-4" />
               <p className="mt-4 font-mono text-sm font-bold text-brand-navy">
                 {CONTACT_PHONE_DISPLAY}
               </p>
@@ -316,13 +318,17 @@ export default function About({
               The team behind KIDUART
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-lg text-brand-navy/70">
-              KIDUART is built by a founding team with backgrounds in education
-              technology, school operations, and product engineering. We are
-              based in Noida, Uttar Pradesh, and work directly with school teams
-              every development cycle. Individual profiles will be published
-              here soon.
+              KIDUART is a product of Trevyk Technologies — a founding team with
+              backgrounds in education technology, school operations, and
+              product engineering. We are based in Noida, Uttar Pradesh, and
+              work directly with school teams every development cycle.
+              Individual profiles will be published here soon.
             </p>
           </InView>
+
+          <div className="mx-auto mb-12 max-w-xl">
+            <BuiltByTrevyk variant="panel" />
+          </div>
 
           <div className="mx-auto grid max-w-5xl gap-12">
             <Stagger
