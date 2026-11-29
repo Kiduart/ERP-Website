@@ -150,6 +150,12 @@ export default function Blog({ posts }: BlogPageProps) {
               >
                 Recent posts
               </a>
+              <Link
+                href="/demo"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-yellow/45 bg-brand-yellow/12 px-6 py-3.5 text-sm font-bold text-brand-yellow transition-colors hover:bg-brand-yellow hover:text-brand-navy"
+              >
+                Book ERP demo
+              </Link>
             </div>
           </SectionReveal>
         </div>

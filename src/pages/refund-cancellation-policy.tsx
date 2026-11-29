@@ -1,9 +1,10 @@
-import Head from "next/head";
+import { PageSeoHead } from "@/components/seo/PageSeoHead";
 import { PageTransition } from "@/components/ui/PageTransition";
 import {
   LegalPolicyPage,
   type LegalSection,
 } from "@/components/legal/LegalPolicyPage";
+import { pageSeo } from "@/lib/pageSeo";
 
 const sections: LegalSection[] = [
   {
@@ -171,30 +172,7 @@ const sections: LegalSection[] = [
 export default function RefundCancellationPolicy() {
   return (
     <PageTransition className="pt-0 pb-0">
-      <Head>
-        <title>Refund / Cancellation Policy | KIDUART School ERP Billing</title>
-        <meta
-          name="description"
-          content="Review KIDUART's Refund / Cancellation Policy for school ERP subscriptions, renewals, setup fees, onboarding, implementation, training, and approved refund timelines."
-        />
-        <link
-          rel="canonical"
-          href="https://www.kiduart.com/refund-cancellation-policy"
-        />
-        <meta
-          property="og:title"
-          content="Refund / Cancellation Policy | KIDUART School ERP Billing"
-        />
-        <meta
-          property="og:description"
-          content="Understand cancellation rules, refund eligibility, non-refundable charges, refund review conditions, and processing timelines for KIDUART services."
-        />
-        <meta
-          property="og:url"
-          content="https://www.kiduart.com/refund-cancellation-policy"
-        />
-        <meta property="og:type" content="website" />
-      </Head>
+      <PageSeoHead {...pageSeo.refund} />
       <LegalPolicyPage
         eyebrow="Billing Policy"
         title="Refund / Cancellation Policy"

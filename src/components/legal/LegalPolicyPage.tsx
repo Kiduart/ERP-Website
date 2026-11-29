@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE_DISPLAY } from "@/lib/contact";
 import { SectionReveal } from "@/components/ui/PageTransition";
-import { CheckCircle2, Mail, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 type TableRow = {
@@ -181,6 +181,44 @@ export function LegalPolicyPage({
               </SectionReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-brand-navy/[0.08] bg-brand-beige/25 py-14">
+        <div className="page-shell">
+          <SectionReveal className="rounded-[1.5rem] border border-brand-navy/[0.08] bg-white p-6 shadow-lg shadow-brand-navy/5 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">
+              Need rollout clarity?
+            </p>
+            <h2 className="mt-3 text-2xl font-bold text-brand-navy">
+              Turn policy questions into a practical demo plan
+            </h2>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-brand-navy/[0.74]">
+              If you are evaluating KIDUART for your school, we can walk through pricing, module fit, and
+              implementation sequence for your actual workflow.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/demo"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-bold text-brand-beige transition-colors hover:bg-brand-teal"
+              >
+                Book school ERP demo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-navy/15 bg-white px-6 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-teal hover:text-brand-teal"
+              >
+                See pricing
+              </Link>
+              <Link
+                href="/features"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-navy/15 bg-white px-6 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-teal hover:text-brand-teal"
+              >
+                Explore features
+              </Link>
+            </div>
+          </SectionReveal>
         </div>
       </section>
     </>

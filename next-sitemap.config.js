@@ -1,3 +1,21 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const featureIndexation = JSON.parse(
+  readFileSync(
+    path.join(__dirname, "src/data/feature-indexation.json"),
+    "utf8",
+  ),
+);
+const INDEXABLE_FEATURE_MODULES = new Set(
+  featureIndexation.indexableModules ?? [],
+);
+const REDIRECT_FEATURE_MODULES = new Set(
+  featureIndexation.redirectModules ?? [],
+);
+
 const BLOG_SLUGS = [
   "ai-in-education-2026",
   "school-erp-benefits",
@@ -37,6 +55,15 @@ function priorityFor(path) {
   return 0.6;
 }
 
+/** Feature leaf /features/{area}/{module} — exclude thin + redirected modules. */
+function shouldOmitFromSitemap(routePath) {
+  const match = routePath.match(/^\/features\/([^/]+)\/([^/]+)\/?$/);
+  if (!match) return false;
+  const key = `${match[1]}/${match[2]}`;
+  if (REDIRECT_FEATURE_MODULES.has(key)) return true;
+  return !INDEXABLE_FEATURE_MODULES.has(key);
+}
+
 /** @type {import('next-sitemap').IConfig} */
 export default {
   siteUrl: "https://www.kiduart.com",
@@ -52,18 +79,28 @@ export default {
       priority: priorityFor(`/blog/${slug}`),
       lastmod: new Date().toISOString(),
     })),
-  transform: async (_config, path) => ({
-    loc: path,
-    changefreq: path === "/" || path.startsWith("/blog") ? "weekly" : "monthly",
-    priority: priorityFor(path),
-    lastmod: new Date().toISOString(),
-  }),
+  transform: async (_config, routePath) => {
+    if (shouldOmitFromSitemap(routePath)) {
+      return null;
+    }
+    return {
+      loc: routePath,
+      changefreq:
+        routePath === "/" || routePath.startsWith("/blog")
+          ? "weekly"
+          : "monthly",
+      priority: priorityFor(routePath),
+      lastmod: new Date().toISOString(),
+    };
+  },
   robotsTxtOptions: {
     policies: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/login"],
+        // Keep /login crawlable so Google can honour its noindex meta (do not
+        // stack Disallow + noindex on the same URL).
+        disallow: ["/api/"],
       },
     ],
   },

@@ -1,4 +1,26 @@
 import path from "path";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const featureIndexation = JSON.parse(
+  readFileSync(
+    path.join(__dirname, "src/data/feature-indexation.json"),
+    "utf8",
+  ),
+);
+
+function featureModuleRedirects() {
+  const overrides = featureIndexation.redirectOverrides ?? {};
+  return (featureIndexation.redirectModules ?? []).map((key) => {
+    const [area] = key.split("/");
+    return {
+      source: `/features/${key}`,
+      destination: overrides[key] ?? `/features/${area}`,
+      permanent: true,
+    };
+  });
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -84,6 +106,8 @@ const nextConfig = {
       { source: "/features/reporting-suite", destination: "/features/reports-and-analytics", permanent: true },
       // Role solutions were renamed around the roles the product actually ships.
       { source: "/solutions/school-districts", destination: "/solutions/organizations", permanent: true },
+      // Phase 1: thin UI-chrome feature modules consolidate into area hubs.
+      ...featureModuleRedirects(),
     ];
   },
   webpack: (config) => {

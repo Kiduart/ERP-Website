@@ -176,7 +176,7 @@ export default function HelpArticle() {
       <PageSeoHead
         title={`${article.title} | School ERP Help | KIDUART`}
         description={`${article.title}  KIDUART school ERP and school management software help guide for Indian schools. Category: ${article.category}.`}
-        path={`/help-center/${slug}`}
+        path={`/help/${slug}`}
         keywords={`${article.title.toLowerCase()}, school ERP help, school management software guide, KIDUART ${article.category.toLowerCase()}`}
       />
       <PageTransition className="pt-20 pb-0">

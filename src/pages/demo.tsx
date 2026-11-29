@@ -112,7 +112,7 @@ async function parseApiResponse(response: Response) {
 }
 
 export default function RequestDemo() {
-  const { trackDemoRequest } = useAnalytics();
+  const { trackLeadSubmit, trackCtaClick } = useAnalytics();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
@@ -180,7 +180,11 @@ export default function RequestDemo() {
         description:
           "We will be in touch soon to finalise your session. Check your inbox for a confirmation shortly.",
       });
-      trackDemoRequest();
+      trackLeadSubmit({
+        formId: "demo",
+        method: "demo_form",
+        helpIntent: data.role,
+      });
       setSuccessMessage(
         "Your request is in. We will be in touch soon to confirm your session time and understand your priorities.",
       );
@@ -266,6 +270,9 @@ export default function RequestDemo() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() =>
+                    trackCtaClick("demo_whatsapp_click", "demo_page", WHATSAPP_URL)
+                  }
                   className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold text-brand-navy shadow-sm transition-colors hover:text-brand-teal"
                 >
                   <WhatsAppIcon className="h-4 w-4" />

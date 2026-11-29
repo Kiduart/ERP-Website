@@ -2,7 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /login
 
 # Host
 Host: https://www.kiduart.com

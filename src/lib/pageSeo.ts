@@ -1,5 +1,6 @@
 import { SITE_ORIGIN } from "@/components/seo/PageSeoHead";
 import type { PageSeoHeadProps } from "@/components/seo/PageSeoHead";
+import { isFeatureModuleIndexable } from "@/data/featureIndexation";
 import {
   DEMO_META_KEYWORDS,
   FEATURES_META_KEYWORDS,
@@ -28,18 +29,18 @@ export const pageSeo = {
   },
   features: {
     title:
-      "School ERP Features & Modules | School Management Software India | KIDUART",
+      "School ERP Features & Modules for Indian Schools | KIDUART",
     description:
-      "Explore school ERP features: student information system, fee management, attendance tracking, exams, report cards, parent communication, transport, library, and HR  built for Indian schools.",
+      "Explore school ERP features for Indian schools: fees, attendance alerts, report cards, transport tracking, HR payroll, and parent communication. See modules and book a demo.",
     path: "/features",
     ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
     keywords: FEATURES_META_KEYWORDS,
   },
   platform: {
     title:
-      "School ERP Platform with Role Dashboards | School Management Software | KIDUART",
+      "Role-Based School ERP Platform for Admin, Teacher & Parent | KIDUART",
     description:
-      "Role-based school ERP platform for admins, teachers, finance, HR, students, parents, and directors. One school management system tailored to every role.",
+      "Role-based school ERP platform with dedicated dashboards for admins, teachers, finance, HR, students, and parents. Run daily school operations from one system.",
     path: "/platform",
     ogImage: `${SITE_ORIGIN}/images/banner/platform-hero.jpg`,
     keywords: PLATFORM_META_KEYWORDS,
@@ -54,9 +55,9 @@ export const pageSeo = {
       "school ERP blog, school management software guide India, best school ERP software in India, online fee management tips, parent teacher communication school",
   },
   contact: {
-    title: "Contact KIDUART | School ERP Sales & Support in Noida, India",
+    title: "Contact KIDUART for School ERP Demo & Pricing | Noida",
     description:
-      "Contact KIDUART in Noida for school ERP demos, pricing, and support. Talk to sales about admissions, fees, attendance tracking, and parent communication walkthroughs.",
+      "Talk to KIDUART for school ERP demo, pricing, and rollout planning. Discuss admissions, fee management, attendance tracking, and parent communication for your school.",
     path: "/contact",
     ogImage: `${SITE_ORIGIN}/images/banner/help-center-hero-1.jpg`,
     keywords:
@@ -73,9 +74,9 @@ export const pageSeo = {
       "about KIDUART, school ERP company India, school management software Noida, KIDUART founding team, Indian school ERP, cloud-based school ERP company",
   },
   demo: {
-    title: "Free School ERP Demo | Book a Live KIDUART Walkthrough",
+    title: "Book Free School ERP Demo for Indian Schools | KIDUART",
     description:
-      "Book a free school ERP demo. A live walkthrough of admissions, fees, attendance, payroll, and parent updates on your school structure. No card required.",
+      "Book a free school ERP demo with your school workflow: admissions, fees, attendance alerts, payroll, and parent portal. No card required.",
     path: "/demo",
     ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
     keywords: DEMO_META_KEYWORDS,
@@ -109,18 +110,18 @@ export const pageSeo = {
   },
   help: {
     title:
-      "KIDUART Help Center | School ERP Guides & School Management Support",
+      "School ERP Help Center: Setup, Fees, Attendance & Integrations | KIDUART",
     description:
-      "School ERP help guides for setup, students, fees, attendance tracking, and integrations. Find answers or contact KIDUART support from Noida, India.",
+      "Get school ERP help guides for setup, fee configuration, attendance, and integrations. Find quick answers and support from KIDUART.",
     path: "/help",
     ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
     keywords:
       "school ERP help, school management software support, KIDUART help center, fee setup guide school ERP, attendance tracking guide",
   },
   apiDocs: {
-    title: "KIDUART API Documentation | School ERP Integrations & REST API",
+    title: "School ERP API Docs & Webhooks | KIDUART Developer API",
     description:
-      "School ERP API docs: REST endpoints and webhooks for LMS, payments, and internal systems. Bearer authentication and sandbox testing for school management integrations.",
+      "Developer API docs for KIDUART school ERP: REST endpoints, webhooks, auth, and integration patterns for LMS, payments, and internal systems.",
     path: "/integrations/api-docs",
     ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
     keywords:
@@ -174,6 +175,33 @@ export const pageSeo = {
     keywords:
       "Founding 50 Schools, zero cost school ERP, free school ERP India current session, KIDUART founding offer, school management software free trial founding, school ERP demo India",
   },
+  privacy: {
+    title: "Privacy Policy | KIDUART School ERP Data Protection",
+    description:
+      "Read the KIDUART Privacy Policy to understand how our school ERP platform collects, uses, stores, shares, and protects school, student, parent, staff, and website data.",
+    path: "/privacy-policy",
+    ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
+    keywords:
+      "KIDUART privacy policy, school ERP data protection, student data privacy India",
+  },
+  terms: {
+    title: "Terms & Conditions | KIDUART School ERP Terms of Use",
+    description:
+      "Read the KIDUART Terms & Conditions for website use, school ERP access, accounts, customer data, payments, acceptable use, intellectual property, liability, and jurisdiction.",
+    path: "/terms-conditions",
+    ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
+    keywords:
+      "KIDUART terms and conditions, school ERP terms of use, KIDUART legal",
+  },
+  refund: {
+    title: "Refund / Cancellation Policy | KIDUART School ERP Billing",
+    description:
+      "Review KIDUART's Refund / Cancellation Policy for school ERP subscriptions, renewals, setup fees, onboarding, implementation, training, and approved refund timelines.",
+    path: "/refund-cancellation-policy",
+    ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
+    keywords:
+      "KIDUART refund policy, school ERP cancellation, KIDUART billing refund",
+  },
 } as const;
 
 export function featurePageSeo(
@@ -226,6 +254,12 @@ export function moduleFeaturePageSeo(params: {
   featureCount: number;
   subModuleCount: number;
 }): PageSeoHeadProps {
+  const indexable = isFeatureModuleIndexable(
+    params.areaSlug,
+    params.moduleSlug,
+  );
+  const robots = indexable ? undefined : "noindex, follow";
+
   if (
     params.areaSlug === "hr-and-staff-management" &&
     params.moduleSlug === "payroll"
@@ -238,17 +272,53 @@ export function moduleFeaturePageSeo(params: {
       ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
       keywords:
         "payroll software for schools, school payroll software, school HR payroll, KIDUART payroll",
+      ...(robots ? { robots } : {}),
+    };
+  }
+  if (
+    params.areaSlug === "academic" &&
+    params.moduleSlug === "attendance"
+  ) {
+    return {
+      title:
+        "School Attendance Software with Parent Alerts | KIDUART",
+      description:
+        "School attendance software for Indian schools with teacher mark entry and same-day parent alerts via SMS/WhatsApp/portal. Track daily and class-wise attendance.",
+      path: "/features/academic/attendance",
+      ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+      keywords:
+        "school attendance software, attendance tracking for schools, parent absence alerts, school ERP attendance",
+      ...(robots ? { robots } : {}),
+    };
+  }
+  if (
+    params.areaSlug === "student-management" &&
+    params.moduleSlug === "student-directory"
+  ) {
+    return {
+      title:
+        "Student Directory Software for Schools | KIDUART",
+      description:
+        "Student directory software in school ERP: one student profile with records, contacts, class history, and searchable access for school staff.",
+      path: "/features/student-management/student-directory",
+      ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+      keywords:
+        "student directory software, student information system, school student records, school ERP student directory",
+      ...(robots ? { robots } : {}),
     };
   }
   const nameLower = params.moduleName.toLowerCase();
+  const areaLower = params.areaLabel.toLowerCase();
+  // Area in the title avoids collisions (e.g. Academic Attendance vs Hostel Attendance).
   return {
-    title: `${params.moduleName} Software for Schools | School ERP | KIDUART`,
+    title: `${params.moduleName} (${params.areaLabel}) | School ERP | KIDUART`,
     description: clampDescription(
-      `${params.moduleName} in KIDUART school ERP is part of ${params.areaLabel}  the workflows Indian schools ask about most, with a full capability sheet on request.`,
+      `${params.moduleName} in KIDUART ${areaLower}: the workflows Indian schools ask about most in this area, with a full capability sheet on request.`,
     ),
     path: `/features/${params.areaSlug}/${params.moduleSlug}`,
     ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
-    keywords: `${nameLower} school ERP, ${nameLower} school management software, ${params.areaLabel.toLowerCase()} school software, KIDUART ${nameLower}`,
+    keywords: `${nameLower} school ERP, ${nameLower} ${areaLower}, ${areaLower} school software, KIDUART ${nameLower}`,
+    ...(robots ? { robots } : {}),
   };
 }
 
@@ -281,15 +351,42 @@ export function integrationPageSeo(
 }
 
 const BLOG_QUERY_SEO: Record<string, { title: string; description: string }> = {
+  "top-10-school-mobile-apps-india-2026": {
+    title: "Top 10 School Mobile Apps in India (2026) | KIDUART",
+    description:
+      "Compare the top school mobile apps in India for parent communication, attendance alerts, fees, and daily school operations in 2026.",
+  },
+  "top-10-elearning-software-schools-india-2026": {
+    title: "Top 10 eLearning Software for Schools in India (2026) | KIDUART",
+    description:
+      "Detailed 2026 comparison of eLearning software for Indian schools: classroom delivery, assignments, parent visibility, and practical rollout checks.",
+  },
   "top-10-school-management-software-india-2026": {
     title: "Top 10 School Management Software in India (2026) | KIDUART",
     description:
       "Comparison of ten school management software options Indian schools evaluate in 2026: fees, attendance, payroll, and parent updates. Verify every claim in a demo.",
   },
+  "top-10-school-erp-india-2026": {
+    title: "Top 10 Best School ERP Systems in India (2026) | KIDUART",
+    description:
+      "Compare top school ERP systems in India for fees, attendance, report cards, parent communication, and rollout support. Practical checklist included.",
+  },
   "multi-campus-school-erp-india": {
     title: "Multi-Campus School ERP Software for Trusts in India | KIDUART",
     description:
       "Multi-campus school ERP software for Indian trusts: organisation rollups, campus isolation, and group reporting without merging every student record.",
+  },
+  "attendance-parent-alerts": {
+    title:
+      "School Attendance Alerts for Parents: SMS, WhatsApp & Portal | KIDUART",
+    description:
+      "How Indian schools can send same-day attendance alerts to parents through SMS, WhatsApp, and parent portal workflows.",
+  },
+  "student-data-management": {
+    title:
+      "Student Data Management Software for Schools | KIDUART Guide",
+    description:
+      "Student data management guide for schools: records structure, access control, class history, and operational workflows in a school ERP.",
   },
 };
 

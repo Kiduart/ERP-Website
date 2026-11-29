@@ -26,6 +26,10 @@ import {
   getMatrixCategory,
   toPublicModule,
 } from "@/data/featureMatrix";
+import {
+  isFeatureModuleIndexable,
+  shouldRedirectFeatureModule,
+} from "@/data/featureIndexation";
 import { AREA_NARRATIVE_BY_SLUG, type AreaNarrative } from "@/data/productNarrative";
 import { PANEL_BY_SLUG } from "@/data/productPanels";
 
@@ -67,10 +71,14 @@ export default function FeatureArea({ narrative, modules, counts, panels, siblin
           ]),
           buildItemListSchema(
             `${narrative.label} modules in KIDUART`,
-            modules.map((module) => ({
-              name: module.name,
-              path: `/features/${narrative.slug}/${module.slug}`,
-            })),
+            modules
+              .filter((module) =>
+                isFeatureModuleIndexable(narrative.slug, module.slug),
+              )
+              .map((module) => ({
+                name: module.name,
+                path: `/features/${narrative.slug}/${module.slug}`,
+              })),
           ),
         ]}
       />
@@ -342,7 +350,10 @@ export const getStaticProps: GetStaticProps<AreaPageProps> = async (context) => 
     return { notFound: true };
   }
 
-  const orderedModules = [...category.modules].sort((a, b) => b.featureCount - a.featureCount);
+  // Drop UI-chrome modules that 301 to this hub so the shelf does not loop.
+  const orderedModules = [...category.modules]
+    .filter((module) => !shouldRedirectFeatureModule(areaSlug, module.slug))
+    .sort((a, b) => b.featureCount - a.featureCount);
 
   const siblings = MATRIX_CATEGORIES.filter((entry) => entry.slug !== areaSlug)
     .map((entry) => ({
@@ -359,7 +370,7 @@ export const getStaticProps: GetStaticProps<AreaPageProps> = async (context) => 
       modules: orderedModules.map((module) => toPublicModule(module)),
       counts: {
         features: category.featureCount,
-        modules: category.moduleCount,
+        modules: orderedModules.length,
         subModules: countSubModules(category),
       },
       panels: narrative.panels

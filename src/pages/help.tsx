@@ -206,6 +206,31 @@ export default function HelpCenter() {
         </div>
       </section>
 
+      <section className="bg-brand-navy/95 py-12">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-5 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-yellow">
+              Need implementation help?
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-brand-beige">
+              Move from help docs to a live rollout walkthrough
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-brand-beige/75">
+              Share your school size, modules, and timeline. We will map an implementation path with the exact
+              panel workflows your team uses.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/demo" className="rounded-full bg-brand-yellow px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-beige">
+              Book Demo
+            </Link>
+            <Link href="/pricing" className="rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-bold text-brand-beige transition-colors hover:border-white/50">
+              See Pricing
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section-space bg-brand-beige/40 border-t border-brand-navy/5 relative overflow-hidden">
         <BackgroundBlobs blobs={[{ color: "#003049", size: 300, position: "bottom-left", opacity: 0.12 }]} />
         <FloatingIcons icons={["MessageSquare", "Mail"]} count={4} />

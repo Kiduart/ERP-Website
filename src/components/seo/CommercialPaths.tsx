@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 /** URLs already earning Search Console impressions, in crawl order. */
 export const COMMERCIAL_PATHS = [
@@ -17,6 +18,7 @@ export function CommercialPaths({
   current?: string;
   showLabel?: boolean;
 }) {
+  const { trackCtaClick } = useAnalytics();
   const links = COMMERCIAL_PATHS.filter((item) => item.href !== current);
   if (links.length === 0) return null;
 
@@ -30,6 +32,9 @@ export function CommercialPaths({
           <li key={item.href}>
             <Link
               href={item.href}
+              onClick={() =>
+                trackCtaClick(`commercial_path_${item.href.replaceAll("/", "_")}`, "commercial_paths", item.href)
+              }
               className="inline-flex items-center gap-1.5 rounded-full border border-brand-navy/15 bg-white px-4 py-2 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-teal hover:text-brand-teal"
             >
               {item.label}

@@ -22,6 +22,7 @@ import {
 } from "@/lib/contact";
 import { buildBreadcrumbSchema } from "@/lib/seoSchemas";
 import { useToast } from "@/hooks/use-toast";
+import { useAnalytics } from "@/hooks/useAnalytics";
 import { useState, type FormEvent } from "react";
 import { FormGuide } from "@/components/kidu/FormGuide";
 import { BuiltByTrevyk } from "@/components/common/BuiltByTrevyk";
@@ -52,6 +53,7 @@ async function parseApiResponse(response: Response) {
 
 export default function Contact() {
   const { toast } = useToast();
+  const { trackLeadSubmit, trackCtaClick } = useAnalytics();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [fieldHint, setFieldHint] = useState("");
@@ -109,6 +111,11 @@ export default function Contact() {
       setSuccessMessage(
         "Your message is on its way. Our team will respond as quickly as possible.",
       );
+      trackLeadSubmit({
+        formId: "contact",
+        method: "contact_form",
+        helpIntent: formData.help,
+      });
       toast({
         title: "Message sent",
         description: "Our team has received your inquiry.",
@@ -190,12 +197,18 @@ export default function Contact() {
           <>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
+              onClick={() =>
+                trackCtaClick("contact_email_sales_click", "contact_hero", `mailto:${CONTACT_EMAIL}`)
+              }
               className="rounded-full bg-brand-navy px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-teal"
             >
               Email Sales
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
+              onClick={() =>
+                trackCtaClick("contact_email_support_click", "contact_hero", `mailto:${CONTACT_EMAIL}`)
+              }
               className="rounded-full border border-brand-navy/[0.12] bg-white px-7 py-3.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-teal hover:text-brand-teal"
             >
               Contact Support
@@ -243,6 +256,9 @@ export default function Contact() {
                       </p>
                       <a
                         href={`mailto:${CONTACT_EMAIL}`}
+                        onClick={() =>
+                          trackCtaClick("contact_email_sales_click", "contact_details", `mailto:${CONTACT_EMAIL}`)
+                        }
                         className="text-sm font-medium text-brand-teal hover:underline"
                       >
                         {CONTACT_EMAIL}
@@ -264,6 +280,9 @@ export default function Contact() {
                       </p>
                       <a
                         href={`mailto:${CONTACT_EMAIL}`}
+                        onClick={() =>
+                          trackCtaClick("contact_email_support_click", "contact_details", `mailto:${CONTACT_EMAIL}`)
+                        }
                         className="text-sm font-medium text-brand-teal hover:underline"
                       >
                         {CONTACT_EMAIL}
@@ -281,6 +300,9 @@ export default function Contact() {
                       </h4>
                       <a
                         href={`mailto:${CONTACT_EMAIL}`}
+                        onClick={() =>
+                          trackCtaClick("contact_email_general_click", "contact_details", `mailto:${CONTACT_EMAIL}`)
+                        }
                         className="text-sm font-medium text-brand-teal hover:underline"
                       >
                         {CONTACT_EMAIL}
@@ -499,12 +521,18 @@ export default function Contact() {
             <div className="flex flex-wrap gap-3 md:justify-end">
               <Link
                 href="/demo"
+                onClick={() =>
+                  trackCtaClick("contact_bottom_demo_click", "contact_bottom_strip", "/demo")
+                }
                 className="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-sm font-bold text-brand-navy transition-transform hover:-translate-y-0.5"
               >
                 Book a free demo <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/about"
+                onClick={() =>
+                  trackCtaClick("contact_bottom_about_click", "contact_bottom_strip", "/about")
+                }
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-brand-beige transition-colors hover:border-white/45"
               >
                 About KIDUART

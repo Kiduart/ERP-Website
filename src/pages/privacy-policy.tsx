@@ -1,9 +1,10 @@
-import Head from "next/head";
+import { PageSeoHead } from "@/components/seo/PageSeoHead";
 import { PageTransition } from "@/components/ui/PageTransition";
 import {
   LegalPolicyPage,
   type LegalSection,
 } from "@/components/legal/LegalPolicyPage";
+import { pageSeo } from "@/lib/pageSeo";
 
 const sections: LegalSection[] = [
   {
@@ -319,27 +320,7 @@ const sections: LegalSection[] = [
 export default function PrivacyPolicy() {
   return (
     <PageTransition className="pt-0 pb-0">
-      <Head>
-        <title>Privacy Policy | KIDUART School ERP Data Protection</title>
-        <meta
-          name="description"
-          content="Read the KIDUART Privacy Policy to understand how our school ERP platform collects, uses, stores, shares, and protects school, student, parent, staff, and website data."
-        />
-        <link rel="canonical" href="https://www.kiduart.com/privacy-policy" />
-        <meta
-          property="og:title"
-          content="Privacy Policy | KIDUART School ERP Data Protection"
-        />
-        <meta
-          property="og:description"
-          content="Understand how KIDUART handles personal data, student data, school records, cookies, retention, security, and privacy rights."
-        />
-        <meta
-          property="og:url"
-          content="https://www.kiduart.com/privacy-policy"
-        />
-        <meta property="og:type" content="website" />
-      </Head>
+      <PageSeoHead {...pageSeo.privacy} />
       <LegalPolicyPage
         eyebrow="Legal"
         title="Privacy Policy"

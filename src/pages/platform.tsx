@@ -263,6 +263,12 @@ export default function Platform({ panels, totals }: PlatformPageProps) {
                 >
                   How we protect school data
                 </Link>
+                <Link
+                  href="/demo"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-brand-beige transition-colors hover:border-brand-yellow/40 hover:text-brand-yellow"
+                >
+                  Book panel-focused demo
+                </Link>
               </div>
             </SectionReveal>
           </div>

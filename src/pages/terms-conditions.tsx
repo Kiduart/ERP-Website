@@ -1,9 +1,10 @@
-import Head from "next/head";
+import { PageSeoHead } from "@/components/seo/PageSeoHead";
 import { PageTransition } from "@/components/ui/PageTransition";
 import {
   LegalPolicyPage,
   type LegalSection,
 } from "@/components/legal/LegalPolicyPage";
+import { pageSeo } from "@/lib/pageSeo";
 
 const sections: LegalSection[] = [
   {
@@ -197,27 +198,7 @@ const sections: LegalSection[] = [
 export default function TermsConditions() {
   return (
     <PageTransition className="pt-0 pb-0">
-      <Head>
-        <title>Terms & Conditions | KIDUART School ERP Terms of Use</title>
-        <meta
-          name="description"
-          content="Read the KIDUART Terms & Conditions for website use, school ERP access, accounts, customer data, payments, acceptable use, intellectual property, liability, and jurisdiction."
-        />
-        <link rel="canonical" href="https://www.kiduart.com/terms-conditions" />
-        <meta
-          property="og:title"
-          content="Terms & Conditions | KIDUART School ERP Terms of Use"
-        />
-        <meta
-          property="og:description"
-          content="Terms governing access to and use of the KIDUART website, school ERP platform, products, and related services."
-        />
-        <meta
-          property="og:url"
-          content="https://www.kiduart.com/terms-conditions"
-        />
-        <meta property="og:type" content="website" />
-      </Head>
+      <PageSeoHead {...pageSeo.terms} />
       <LegalPolicyPage
         eyebrow="Legal Agreement"
         title="Terms & Conditions"

@@ -5,35 +5,65 @@ declare global {
   }
 }
 
-export function useAnalytics() {
-  const trackEvent = (
-    category: string,
-    action: string,
-    label?: string
-  ) => {
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", action, {
-        event_category: category,
-        event_label: label ?? "",
-      });
-    }
-  };
+type LeadPayload = {
+  formId: "demo" | "contact";
+  method?: string;
+  pagePath?: string;
+  helpIntent?: string;
+};
 
-  const trackDemoRequest = () => {
-    if (typeof window === "undefined") return;
+export function useAnalytics() {
+  const ensureGtag = () => {
+    if (typeof window === "undefined") return false;
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== "function") {
       window.gtag = function gtag() {
         window.dataLayer.push(arguments);
       } as Window["gtag"];
     }
-    window.gtag("event", "generate_lead", {
-      event_category: "demo",
-      event_label: "demo_form_success",
-      form_id: "demo",
-      method: "demo_form",
+    return true;
+  };
+
+  const trackEvent = (
+    category: string,
+    action: string,
+    label?: string,
+    extras: Record<string, unknown> = {},
+  ) => {
+    if (!ensureGtag()) return;
+    window.gtag("event", action, {
+      event_category: category,
+      event_label: label ?? "",
+      ...extras,
     });
   };
 
-  return { trackEvent, trackDemoRequest };
+  const trackCtaClick = (
+    label: string,
+    location: string,
+    destination?: string,
+  ) => {
+    trackEvent("cta", "cta_click", label, {
+      location,
+      destination: destination ?? "",
+      page_path: typeof window !== "undefined" ? window.location.pathname : "",
+    });
+  };
+
+  const trackLeadSubmit = ({ formId, method, pagePath, helpIntent }: LeadPayload) => {
+    if (!ensureGtag()) return;
+    window.gtag("event", "generate_lead", {
+      event_category: "lead",
+      event_label: `${formId}_form_success`,
+      form_id: formId,
+      method: method ?? `${formId}_form`,
+      page_path: pagePath ?? (typeof window !== "undefined" ? window.location.pathname : ""),
+      help_intent: helpIntent ?? "",
+    });
+  };
+
+  // Backward-compatible alias used by existing demo form.
+  const trackDemoRequest = () => trackLeadSubmit({ formId: "demo" });
+
+  return { trackEvent, trackCtaClick, trackLeadSubmit, trackDemoRequest };
 }

@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 function getScrollProgress(): number {
   if (typeof window === "undefined") return 0;
@@ -25,6 +26,7 @@ function setStickyBarHeight(px: string) {
  */
 export function StickyDemoBar() {
   const router = useRouter();
+  const { trackCtaClick } = useAnalytics();
   const [dismissed, setDismissed] = useState(false);
   const [scrolledEnough, setScrolledEnough] = useState(false);
 
@@ -75,6 +77,9 @@ export function StickyDemoBar() {
 
             <Link
               href="/demo"
+              onClick={() =>
+                trackCtaClick("sticky_bar_demo_click", "sticky_demo_bar", "/demo")
+              }
               className={cn(
                 "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-yellow px-4 text-sm font-bold text-brand-navy",
                 "min-h-11 transition-colors hover:bg-white sm:min-h-10 sm:px-6 sm:py-2.5",

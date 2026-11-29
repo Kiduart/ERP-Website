@@ -26,6 +26,7 @@ import {
   getMatrixCategory,
   toPublicModule,
 } from "@/data/featureMatrix";
+import { featureModuleRedirectTarget } from "@/data/featureIndexation";
 import { featureDetail } from "@/data/featureCopy";
 import { AREA_NARRATIVE_BY_SLUG } from "@/data/productNarrative";
 import { PANEL_BY_SLUG } from "@/data/productPanels";
@@ -346,6 +347,16 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 export const getStaticProps: GetStaticProps<ModulePageProps> = async (context) => {
   const areaSlug = String(context.params?.area);
   const moduleSlug = String(context.params?.module);
+  const redirectTo = featureModuleRedirectTarget(areaSlug, moduleSlug);
+  if (redirectTo) {
+    return {
+      redirect: {
+        destination: redirectTo,
+        permanent: true,
+      },
+    };
+  }
+
   const category = getMatrixCategory(areaSlug);
   const narrative = AREA_NARRATIVE_BY_SLUG[areaSlug];
   const matrixModule = category?.modules.find((entry) => entry.slug === moduleSlug);
