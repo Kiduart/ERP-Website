@@ -110,7 +110,15 @@ Blogs already create most impressions. Publish ~2 high-intent posts/month:
 - School ERP pricing India comparison
 
 ### Phase 5 — Authority (Ongoing)
-GBP (Noida), Softwaresuggest/Capterra/G2, LinkedIn, founding-school case studies, ignore spam directories (e.g. xploredomains-style links).
+Use the execution docs created for Phase E:
+- `docs/PHASE-E-BACKLINK-SPRINT.md` (30-day sprint, KPIs, weekly cadence)
+- `docs/BACKLINK-OUTREACH-TEMPLATES.md` (ready-to-send templates + personalization)
+- `docs/phase-e-prospect-tracker.csv` (prospect pipeline + scoring + follow-ups)
+
+Priority:
+- Tier A software/listing platforms first
+- Then editorial/guest contribution opportunities
+- Avoid spam directories and bulk-link offers
 
 ### Phase 6 — Conversion / GA funnel (Week 3+)
 - Review deferred GA load in `src/components/seo/GoogleAnalytics.tsx` (first-interaction gate may undercount).

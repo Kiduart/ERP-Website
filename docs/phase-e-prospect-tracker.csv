@@ -1,0 +1,11 @@
+Tier,Status,Prospect,Website,Category,ContactName,ContactEmail,ContactPage,RelevanceScore(0-2),EditorialScore(0-2),IndexHealthScore(0-2),AudienceFitScore(0-2),LinkContextScore(0-2),TotalScore,TargetURL,AnchorPlan,FirstOutreachDate,FollowUp1Date,FollowUp2Date,Response,LiveLink,Notes
+A,Not Contacted,TechSuggest,https://techsuggest.in,Directory/Category Listing,,,,2,2,1,2,2,9,https://www.kiduart.com/demo,"Brand + partial (KIDUART School ERP)",,,,,No,School management category page available
+A,Not Contacted,GoodFirms,https://www.goodfirms.co,Directory/Review Platform,,,,2,2,2,2,2,10,https://www.kiduart.com/pricing,"Brand + URL",,,,,No,Requires complete profile + reviews
+A,Not Contacted,SoftwareWorld,https://www.softwareworld.co,Directory/Comparison,,,,2,2,1,2,2,9,https://www.kiduart.com/demo,"Brand + demo intent",,,,,No,High-intent software comparison audience
+B,Not Contacted,Ednology Software,https://www.ednologysoftware.com,Vendor Listing,,,,2,1,1,2,1,7,https://www.kiduart.com/features,"Partial topical",,,,,No,Verify listing/editorial quality first
+B,Not Contacted,MyVerkoper Seller,https://seller.myverkoper.com,Marketplace Listing,,,,1,1,1,1,1,5,https://www.kiduart.com,"Brand",,,,,No,Lower priority unless relevant traffic validated
+A,Not Contacted,EdTechReview,https://www.edtechreview.in,Guest Post/Editorial,,,,2,2,2,2,2,10,https://www.kiduart.com/blog/school-erp-implementation-guide-india,"Partial topical + brand",,,,,No,Strict non-promotional editorial style
+B,Not Contacted,SchoolReformer,https://schoolreformer.com,Education Blog/Community,,,,2,1,1,2,1,7,https://www.kiduart.com/blog,"Brand + resource",,,,,No,Need quality and index verification before full push
+B,Not Contacted,Educator Zone (Entab),https://www.entab.in/educator-zone.html,Education Publication,,,,2,1,2,2,1,8,https://www.kiduart.com/blog/attendance-alerts-guide,"Resource anchor",,,,,No,Pitch practical operations article
+B,Not Contacted,DigitalTechUpdates,https://www.digitaltechupdates.com,Write for Us,,,,1,1,1,1,1,5,https://www.kiduart.com/blog,"Generic resource anchor",,,,,No,Use caution; prioritize only if quality acceptable
+B,Not Contacted,MPorchards,https://mporchards.com,Write for Us,,,,1,1,1,1,1,5,https://www.kiduart.com/blog,"Brand + generic",,,,,No,Low-medium trust; verify manually

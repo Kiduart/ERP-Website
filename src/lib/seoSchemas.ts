@@ -49,6 +49,51 @@ export const softwareApplicationSchema: JsonLd = {
   ],
 };
 
+export const localBusinessSchema: JsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "KIDUART",
+  url: SITE_URL,
+  image: LOGO_URL,
+  description:
+    "School ERP software provider helping Indian K-12 schools manage admissions, fees, attendance, exams, and parent communication.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Noida",
+    addressRegion: "Uttar Pradesh",
+    addressCountry: "IN",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "India",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: "+919217534128",
+    email: "support@kiduart.com",
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
+  sameAs: [
+    "https://www.kiduart.com/",
+    "https://www.trevyk.in/",
+  ],
+};
+
+export const websiteSchema: JsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "KIDUART",
+  url: SITE_URL,
+  inLanguage: ["en-IN", "hi-IN"],
+  publisher: {
+    "@type": "Organization",
+    name: "KIDUART",
+    url: SITE_URL,
+  },
+};
+
 export type BreadcrumbEntry = { name: string; path: string };
 
 export function buildBreadcrumbSchema(entries: BreadcrumbEntry[]): JsonLd {

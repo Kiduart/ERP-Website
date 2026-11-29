@@ -2,7 +2,13 @@ import { PageSeoHead } from "@/components/seo/PageSeoHead";
 import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
 import { CommercialPaths } from "@/components/seo/CommercialPaths";
 import { pageSeo } from "@/lib/pageSeo";
-import { softwareApplicationSchema } from "@/lib/seoSchemas";
+import {
+  buildFaqPageSchema,
+  localBusinessSchema,
+  organizationSchema,
+  softwareApplicationSchema,
+  websiteSchema,
+} from "@/lib/seoSchemas";
 import type { GetStaticProps } from "next";
 import dynamic from "next/dynamic";
 import Head from "next/head";
@@ -28,8 +34,22 @@ import integrationsData, {
   INTEGRATION_CATEGORIES,
 } from "@/data/integrationsData";
 import { SECURITY_LAYERS, SECURITY_SCENARIOS } from "@/data/securityPosture";
-import { CONTACT_PHONE_E164 } from "@/lib/contact";
 import { ArrowRight } from "lucide-react";
+
+const HOME_AEO_FAQS = [
+  {
+    q: "What is KIDUART?",
+    a: "KIDUART is a cloud-based school ERP software for Indian schools to manage admissions, fees, attendance, exams, transport, and parent communication.",
+  },
+  {
+    q: "Is KIDUART suitable for Indian schools?",
+    a: "Yes. KIDUART is designed for Indian K-12 workflows, including fee structures, attendance cycles, and parent communication operations.",
+  },
+  {
+    q: "Can schools book a live demo?",
+    a: "Yes. Schools can request a guided walkthrough from the KIDUART demo page to map modules to their current process.",
+  },
+];
 
 const SchoolJourney = dynamic(
   () => import("@/components/ui/SchoolJourney").then((m) => m.SchoolJourney),
@@ -138,30 +158,14 @@ export default function Home({
         />
       </Head>
       <SchemaMarkup
-        type="Organization"
-        data={{
-          name: "KIDUART",
-          url: "https://www.kiduart.com",
-          logo: "https://www.kiduart.com/images/logo.png",
-          description:
-            "School ERP software and school management system for Indian schools  admissions, fees, attendance, and parent communication",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Noida",
-            addressRegion: "Uttar Pradesh",
-            addressCountry: "IN",
-          },
-          contactPoint: {
-            "@type": "ContactPoint",
-            telephone: `+${CONTACT_PHONE_E164}`,
-            contactType: "customer service",
-            email: "support@kiduart.com",
-            areaServed: "IN",
-            availableLanguage: ["English", "Hindi"],
-          },
-        }}
+        data={[
+          organizationSchema,
+          localBusinessSchema,
+          websiteSchema,
+          softwareApplicationSchema,
+          buildFaqPageSchema({ home: HOME_AEO_FAQS }),
+        ]}
       />
-      <SchemaMarkup data={softwareApplicationSchema} />
 
       <PageTransition instant className="pt-0 pb-0">
         <HomeCurveHero
@@ -208,6 +212,29 @@ export default function Home({
 
             <SectionReveal>
               <SchoolJourney />
+            </SectionReveal>
+
+            <SectionReveal className="mt-10">
+              <div className="rounded-2xl border border-brand-navy/10 bg-white/80 p-6">
+                <h3 className="text-xl font-bold text-brand-navy">
+                  Quick answers school teams ask before booking a demo
+                </h3>
+                <div className="mt-4 space-y-3">
+                  {HOME_AEO_FAQS.map((item) => (
+                    <details
+                      key={item.q}
+                      className="rounded-xl border border-brand-navy/10 bg-white px-4 py-3"
+                    >
+                      <summary className="cursor-pointer font-semibold text-brand-navy">
+                        {item.q}
+                      </summary>
+                      <p className="mt-2 text-sm leading-6 text-brand-navy/75">
+                        {item.a}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
             </SectionReveal>
           </div>
         </section>
