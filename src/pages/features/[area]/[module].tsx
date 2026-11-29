@@ -339,7 +339,9 @@ export default function FeatureModule({ area, productModule, counts, siblings, p
 
 export const getStaticPaths: GetStaticPaths = async () => ({
   paths: MATRIX_CATEGORIES.flatMap((category) =>
-    category.modules.map((entry) => ({ params: { area: category.slug, module: entry.slug } })),
+    category.modules
+      .filter((entry) => !featureModuleRedirectTarget(category.slug, entry.slug))
+      .map((entry) => ({ params: { area: category.slug, module: entry.slug } })),
   ),
   fallback: false,
 });
@@ -349,12 +351,8 @@ export const getStaticProps: GetStaticProps<ModulePageProps> = async (context) =
   const moduleSlug = String(context.params?.module);
   const redirectTo = featureModuleRedirectTarget(areaSlug, moduleSlug);
   if (redirectTo) {
-    return {
-      redirect: {
-        destination: redirectTo,
-        permanent: true,
-      },
-    };
+    // Redirects are handled centrally in next.config; static generation cannot return redirects here.
+    return { notFound: true };
   }
 
   const category = getMatrixCategory(areaSlug);
