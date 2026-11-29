@@ -1,6 +1,7 @@
 import type { GetStaticProps } from "next";
 import { Link } from "wouter";
 import { PageSeoHead } from "@/components/seo/PageSeoHead";
+import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
 import { pageSeo } from "@/lib/pageSeo";
 import { PageTransition, SectionReveal } from "@/components/ui/PageTransition";
 import { InView } from "@/components/ui/InView";
@@ -21,6 +22,22 @@ import {
   type SecurityLayer,
 } from "@/data/securityPosture";
 import { getMatrixCategory } from "@/data/featureMatrix";
+import { buildBreadcrumbSchema, buildFaqPageSchema } from "@/lib/seoSchemas";
+
+const SECURITY_FAQS = [
+  {
+    q: "How does KIDUART protect school data?",
+    a: "KIDUART applies role-based permissions, authenticator-app MFA, tenant-level data separation, and audit logs across core school workflows.",
+  },
+  {
+    q: "Is student and fee data isolated per school?",
+    a: "Yes. School records are tenant-isolated so one school cannot access another school's student, fee, or staff data.",
+  },
+  {
+    q: "Can schools review security controls before onboarding?",
+    a: "Yes. During onboarding demos, KIDUART shows security layers, data-handling boundaries, and access-control behavior by role.",
+  },
+];
 
 type SecurityPageProps = {
   layers: SecurityLayer[];
@@ -36,6 +53,15 @@ export default function Security({
   return (
     <PageTransition className="pt-20 pb-0">
       <PageSeoHead {...pageSeo.security} />
+      <SchemaMarkup
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Security", path: "/security" },
+          ]),
+          buildFaqPageSchema({ security: SECURITY_FAQS }),
+        ]}
+      />
       <HeroSection
         title="School data carries real consequences. We build like it does."
         subtitle="Student profiles, fee transactions, attendance and exam results sit behind role-based permissions, authenticator-app MFA, session control, tenant-level data separation and audit logging  not a paid security bolt-on."

@@ -33,7 +33,7 @@ export const pageSeo = {
     description:
       "Explore school ERP features for Indian schools: fees, attendance alerts, report cards, transport tracking, HR payroll, and parent communication. See modules and book a demo.",
     path: "/features",
-    ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
     keywords: FEATURES_META_KEYWORDS,
   },
   platform: {
@@ -42,7 +42,7 @@ export const pageSeo = {
     description:
       "Role-based school ERP platform with dedicated dashboards for admins, teachers, finance, HR, students, and parents. Run daily school operations from one system.",
     path: "/platform",
-    ogImage: `${SITE_ORIGIN}/images/banner/platform-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/platform-hero-1600.webp`,
     keywords: PLATFORM_META_KEYWORDS,
   },
   blog: {
@@ -50,7 +50,7 @@ export const pageSeo = {
     description:
       "School ERP and school management software guides for India  fee collection with UPI, attendance alerts, parent communication, security checklists, and KIDUORBIT AI notes for school admins.",
     path: "/blog",
-    ogImage: `${SITE_ORIGIN}/images/banner/blog-hero.avif`,
+    ogImage: `${SITE_ORIGIN}/images/blog/blog-top10-erp.png`,
     keywords:
       "school ERP blog, school management software guide India, best school ERP software in India, online fee management tips, parent teacher communication school",
   },
@@ -59,7 +59,7 @@ export const pageSeo = {
     description:
       "Talk to KIDUART for school ERP demo, pricing, and rollout planning. Discuss admissions, fee management, attendance tracking, and parent communication for your school.",
     path: "/contact",
-    ogImage: `${SITE_ORIGIN}/images/banner/help-center-hero-1.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/help-center-hero-1-1024.webp`,
     keywords:
       "contact KIDUART, school ERP demo India, school management software support Noida, KIDUART sales, school ERP pricing enquiry, best school ERP in India contact",
   },
@@ -69,7 +69,7 @@ export const pageSeo = {
     description:
       "KIDUART is a Noida-based school ERP company building role-based school management software for Indian schools  fees, attendance, academics, parent updates, with an honest KIDUORBIT AI roadmap.",
     path: "/about",
-    ogImage: `${SITE_ORIGIN}/about.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
     keywords:
       "about KIDUART, school ERP company India, school management software Noida, KIDUART founding team, Indian school ERP, cloud-based school ERP company",
   },
@@ -86,7 +86,7 @@ export const pageSeo = {
     description:
       "Sign in to your KIDUART school ERP portal. Choose your role  school admin, teacher, finance, HR, parent, student  and continue to your school management dashboard.",
     path: "/login",
-    ogImage: `${SITE_ORIGIN}/images/banner/platform-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/platform-hero-1600.webp`,
     keywords:
       "KIDUART login, school ERP login India, parent portal login, student portal login, school admin login, teacher login KIDUART, school management system login",
   },
@@ -95,7 +95,7 @@ export const pageSeo = {
     description:
       "School ERP security for Indian schools: encryption controls, role-based access, audit logging, and school-level data isolation to protect student, fee, and staff data.",
     path: "/security",
-    ogImage: `${SITE_ORIGIN}/images/banner/security-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/security-hero-640.webp`,
     keywords:
       "school ERP security, school data privacy India, student data protection ERP, role based access school software, KIDUART security",
   },
@@ -215,7 +215,7 @@ export function featurePageSeo(
     title: `${title} | School ERP Features | KIDUART`,
     description: trimmed,
     path: `/features/${slug}`,
-    ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
     keywords: `${title.toLowerCase()}, school ERP features, school management software, KIDUART`,
   };
 }
@@ -240,7 +240,7 @@ export function areaPageSeo(area: {
     title: `${area.label} Module | School ERP Software India | KIDUART`,
     description: clampDescription(area.summary),
     path: `/features/${area.slug}`,
-    ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
     keywords: `${labelLower} school ERP, ${labelLower} module, school management software ${labelLower}, school ERP India, KIDUART ${labelLower}`,
   };
 }
@@ -269,7 +269,7 @@ export function moduleFeaturePageSeo(params: {
       description:
         "School payroll software in KIDUART: salary components, deductions, payslips, and leave or attendance already held in HR. Not a second spreadsheet.",
       path: "/features/hr-and-staff-management/payroll",
-      ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
       keywords:
         "payroll software for schools, school payroll software, school HR payroll, KIDUART payroll",
       ...(robots ? { robots } : {}),
@@ -285,7 +285,7 @@ export function moduleFeaturePageSeo(params: {
       description:
         "School attendance software for Indian schools with teacher mark entry and same-day parent alerts via SMS/WhatsApp/portal. Track daily and class-wise attendance.",
       path: "/features/academic/attendance",
-      ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
       keywords:
         "school attendance software, attendance tracking for schools, parent absence alerts, school ERP attendance",
       ...(robots ? { robots } : {}),
@@ -301,7 +301,7 @@ export function moduleFeaturePageSeo(params: {
       description:
         "Student directory software in school ERP: one student profile with records, contacts, class history, and searchable access for school staff.",
       path: "/features/student-management/student-directory",
-      ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
       keywords:
         "student directory software, student information system, school student records, school ERP student directory",
       ...(robots ? { robots } : {}),
@@ -316,7 +316,7 @@ export function moduleFeaturePageSeo(params: {
       `${params.moduleName} in KIDUART ${areaLower}: the workflows Indian schools ask about most in this area, with a full capability sheet on request.`,
     ),
     path: `/features/${params.areaSlug}/${params.moduleSlug}`,
-    ogImage: `${SITE_ORIGIN}/images/banner/features-hero.jpg`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
     keywords: `${nameLower} school ERP, ${nameLower} ${areaLower}, ${areaLower} school software, KIDUART ${nameLower}`,
     ...(robots ? { robots } : {}),
   };
@@ -402,7 +402,7 @@ export function blogPostPageSeo(
     title: aligned?.title ?? `${title} | School ERP Blog | KIDUART`,
     description: aligned?.description ?? trimmed,
     path: `/blog/${slug}`,
-    ogImage: `${SITE_ORIGIN}/images/banner/blog-hero.avif`,
+    ogImage: `${SITE_ORIGIN}/images/blog/blog-top10-erp.png`,
     ogType: "article",
     keywords: `school ERP, school management software India, ${title.toLowerCase()}, KIDUART blog`,
   };

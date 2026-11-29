@@ -37,17 +37,23 @@ export function PageSeoHead({
       <title>{title}</title>
       <meta name="description" content={description} />
       {robots ? <meta name="robots" content={robots} /> : null}
+      {!robots ? <meta name="robots" content="index,follow,max-image-preview:large" /> : null}
       {keywords ? <meta name="keywords" content={keywords} /> : null}
       <link rel="canonical" href={canonical} />
+      <link rel="alternate" hrefLang="en-IN" href={canonical} />
+      <link rel="alternate" hrefLang="x-default" href={canonical} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="KIDUART" />
+      <meta property="og:locale" content="en_IN" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:alt" content={`${title} | KIDUART`} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
       {/* Google Search Console verification: googlebf20b8df51f2ae53 (global meta in src/pages/_document.tsx) */}
     </Head>
   );
