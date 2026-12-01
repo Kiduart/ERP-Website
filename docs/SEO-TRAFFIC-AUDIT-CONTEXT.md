@@ -120,6 +120,14 @@ Priority:
 - Then editorial/guest contribution opportunities
 - Avoid spam directories and bulk-link offers
 
+
+### Phase F1/F2 — Measurement + CTR wave-2 (2026-12-01)
+- GA loader fallback (2.5s) so bounce before interaction still records events
+- Lead event includes INR value=1 for conversion readiness (`generate_lead`)
+- Blog article hero now has Demo + Pricing CTAs with `cta_click` tracking
+- CTR rewrites: top-10 blogs, payroll, WhatsApp, transport tracking
+- Operator checklist: `docs/GA4-KEY-EVENTS-CHECKLIST.md`
+
 ### Phase 6 — Conversion / GA funnel (Week 3+)
 - Review deferred GA load in `src/components/seo/GoogleAnalytics.tsx` (first-interaction gate may undercount).
 - Mark `generate_lead` as key event (`src/hooks/useAnalytics.ts`).

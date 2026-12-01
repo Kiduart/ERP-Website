@@ -265,9 +265,9 @@ export function moduleFeaturePageSeo(params: {
     params.moduleSlug === "payroll"
   ) {
     return {
-      title: "School Payroll Software | Staff Salary Cycle | KIDUART",
+      title: "Payroll Software for Schools in India | Salary + Payslips | KIDUART",
       description:
-        "School payroll software in KIDUART: salary components, deductions, payslips, and leave or attendance already held in HR. Not a second spreadsheet.",
+        "Payroll software for schools in India: salary components, deductions, payslips, and leave already held in HR. Run school staff payroll without a second spreadsheet.",
       path: "/features/hr-and-staff-management/payroll",
       ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
       keywords:
@@ -288,6 +288,21 @@ export function moduleFeaturePageSeo(params: {
       ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
       keywords:
         "school attendance software, attendance tracking for schools, parent absence alerts, school ERP attendance",
+      ...(robots ? { robots } : {}),
+    };
+  }
+  if (
+    params.areaSlug === "transport-management" &&
+    params.moduleSlug === "tracking"
+  ) {
+    return {
+      title: "School Bus Tracking Software for Indian Schools | KIDUART",
+      description:
+        "School management software with transport tracking: route status, trip visibility, and parent updates from one school ERP transport module. Book a free demo.",
+      path: "/features/transport-management/tracking",
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
+      keywords:
+        "school management software with transport tracking, school bus tracking software, transport tracking school ERP, KIDUART transport",
       ...(robots ? { robots } : {}),
     };
   }
@@ -330,9 +345,9 @@ export function integrationPageSeo(
 ): PageSeoHeadProps {
   if (slug === "whatsapp-business") {
     return {
-      title: "School ERP with WhatsApp Integration | KIDUART",
+      title: "School ERP with WhatsApp Integration for Parent Alerts | KIDUART",
       description:
-        "School ERP with WhatsApp integration on your own Business number: attendance alerts, fee reminders, and notices, with a delivery record. Book a free demo.",
+        "School ERP with WhatsApp integration for Indian schools: attendance alerts, fee reminders, and notices on your Business number with delivery records. Book a free demo.",
       path: "/integrations/whatsapp-business",
       ogImage: `${SITE_ORIGIN}/images/banner/home-hero.jpeg`,
       keywords:
@@ -352,29 +367,29 @@ export function integrationPageSeo(
 
 const BLOG_QUERY_SEO: Record<string, { title: string; description: string }> = {
   "top-10-school-mobile-apps-india-2026": {
-    title: "Top 10 School Mobile Apps in India (2026) | KIDUART",
+    title: "Best School Mobile Apps in India 2026 (Parent + Admin) | KIDUART",
     description:
-      "Compare the top school mobile apps in India for parent communication, attendance alerts, fees, and daily school operations in 2026.",
+      "Best school mobile apps in India for 2026: parent alerts, attendance, fees, and admin workflows. Compare practical picks before you book a demo.",
   },
   "top-10-elearning-software-schools-india-2026": {
-    title: "Top 10 eLearning Software for Schools in India (2026) | KIDUART",
+    title: "Best eLearning Software for Indian Schools (2026 List) | KIDUART",
     description:
-      "Detailed 2026 comparison of eLearning software for Indian schools: classroom delivery, assignments, parent visibility, and practical rollout checks.",
+      "Best eLearning software for Indian schools in 2026: classroom delivery, assignments, parent visibility, and rollout checks principals can use.",
   },
   "top-10-school-management-software-india-2026": {
-    title: "Top 10 School Management Software in India (2026) | KIDUART",
+    title: "Best School Management Software in India 2026 | Compared | KIDUART",
     description:
-      "Comparison of ten school management software options Indian schools evaluate in 2026: fees, attendance, payroll, and parent updates. Verify every claim in a demo.",
+      "Best school management software in India (2026): fees, attendance, payroll, and parent updates compared. Use this checklist before choosing an ERP.",
   },
   "top-10-school-erp-india-2026": {
-    title: "Top 10 Best School ERP Systems in India (2026) | KIDUART",
+    title: "Best School ERP in India 2026: Top Systems Compared | KIDUART",
     description:
-      "Compare top school ERP systems in India for fees, attendance, report cards, parent communication, and rollout support. Practical checklist included.",
+      "Best school ERP systems in India for 2026: fees, attendance, report cards, parent communication, and rollout support. Practical comparison checklist.",
   },
   "multi-campus-school-erp-india": {
-    title: "Multi-Campus School ERP Software for Trusts in India | KIDUART",
+    title: "Multi Campus School ERP Software for India Trusts | KIDUART",
     description:
-      "Multi-campus school ERP software for Indian trusts: organisation rollups, campus isolation, and group reporting without merging every student record.",
+      "Multi campus school ERP software for Indian trusts: organisation rollups, campus isolation, and group reporting without merging every student record.",
   },
   "attendance-parent-alerts": {
     title:

@@ -27,7 +27,11 @@ export function GoogleAnalytics() {
     };
     events.forEach((event) => window.addEventListener(event, onFirst, { once: true, passive: true }));
 
+    // Fallback so lead/CTA events are not lost on bounce before first interaction.
+    const timer = window.setTimeout(enable, 2500);
+
     return () => {
+      window.clearTimeout(timer);
       events.forEach((event) => window.removeEventListener(event, onFirst));
     };
   }, []);

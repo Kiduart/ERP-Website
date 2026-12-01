@@ -12,6 +12,11 @@ type LeadPayload = {
   helpIntent?: string;
 };
 
+const KEY_EVENT_NAMES = {
+  lead: "generate_lead",
+  cta: "cta_click",
+} as const;
+
 export function useAnalytics() {
   const ensureGtag = () => {
     if (typeof window === "undefined") return false;
@@ -43,22 +48,25 @@ export function useAnalytics() {
     location: string,
     destination?: string,
   ) => {
-    trackEvent("cta", "cta_click", label, {
+    trackEvent("cta", KEY_EVENT_NAMES.cta, label, {
       location,
       destination: destination ?? "",
       page_path: typeof window !== "undefined" ? window.location.pathname : "",
+      engagement_type: "cta",
     });
   };
 
   const trackLeadSubmit = ({ formId, method, pagePath, helpIntent }: LeadPayload) => {
     if (!ensureGtag()) return;
-    window.gtag("event", "generate_lead", {
+    window.gtag("event", KEY_EVENT_NAMES.lead, {
       event_category: "lead",
       event_label: `${formId}_form_success`,
       form_id: formId,
       method: method ?? `${formId}_form`,
       page_path: pagePath ?? (typeof window !== "undefined" ? window.location.pathname : ""),
       help_intent: helpIntent ?? "",
+      currency: "INR",
+      value: 1,
     });
   };
 

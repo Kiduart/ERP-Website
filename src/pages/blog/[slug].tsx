@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useEffect, useState } from "react";
+import { useAnalytics } from "@/hooks/useAnalytics";
 import type { GetStaticPaths, GetStaticProps } from "next";
 
 type BlogPostPageProps = {
@@ -73,6 +74,7 @@ export default function BlogPostPage({
   post,
   listingPosts,
 }: BlogPostPageProps) {
+  const { trackCtaClick } = useAnalytics();
   if (!post) {
     return (
       <PageTransition className="flex min-h-[60vh] flex-col items-center justify-center pb-24 pt-32 text-center">
@@ -166,6 +168,36 @@ export default function BlogPostPage({
                 {post.excerpt}
               </p>
 
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/demo"
+                  onClick={() =>
+                    trackCtaClick(
+                      "blog_hero_demo_click",
+                      `blog_hero_${post.slug}`,
+                      "/demo",
+                    )
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-sm font-bold text-brand-navy transition-transform hover:-translate-y-0.5"
+                >
+                  Book a free school ERP demo
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/pricing"
+                  onClick={() =>
+                    trackCtaClick(
+                      "blog_hero_pricing_click",
+                      `blog_hero_${post.slug}`,
+                      "/pricing",
+                    )
+                  }
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-brand-beige transition-colors hover:border-white/45"
+                >
+                  See pricing
+                </Link>
+              </div>
+
               <div className="mt-8 flex flex-wrap gap-2.5">
                 <span className="blog-meta-chip">
                   <Calendar className="h-3.5 w-3.5" />
@@ -253,6 +285,13 @@ export default function BlogPostPage({
                     </p>
                     <Link
                       href="/demo"
+                      onClick={() =>
+                        trackCtaClick(
+                          "blog_inline_demo_click",
+                          `blog_inline_${post.slug}`,
+                          "/demo",
+                        )
+                      }
                       className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-6 py-3 text-sm font-bold text-brand-navy transition-transform hover:-translate-y-0.5"
                     >
                       Book a free demo
