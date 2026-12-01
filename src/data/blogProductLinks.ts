@@ -50,6 +50,19 @@ export const BLOG_PRODUCT_LINKS: Record<string, { href: string; label: string }[
     { href: "/integrations", label: "Integrations" },
     { href: "/features/academic", label: "Academics" },
   ],
+  "school-erp-pricing-india-checklist": [
+    { href: "/pricing", label: "Pricing" },
+    { href: "/demo", label: "Free demo" },
+  ],
+  "whatsapp-school-erp-parent-alerts": [
+    { href: "/integrations/whatsapp-business", label: "WhatsApp integration" },
+    { href: "/features/communication", label: "Communication" },
+    { href: "/demo", label: "Free demo" },
+  ],
+  "school-payroll-software-india-checklist": [
+    { href: "/features/hr-and-staff-management/payroll", label: "Payroll" },
+    { href: "/features/hr-and-staff-management", label: "HR & staff" },
+  ],
 };
 
 const DEFAULT_LINKS = [

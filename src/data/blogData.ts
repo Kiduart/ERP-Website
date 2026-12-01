@@ -14,6 +14,9 @@ import multiCampus from "@/data/blogPosts/multi-campus-school-erp-india";
 import aiEdu from "@/data/blogPosts/ai-in-education-2026";
 import kiduorbit from "@/data/blogPosts/kiduorbit-predictive-analytics";
 import attendanceAlerts from "@/data/blogPosts/attendance-parent-alerts";
+import pricingChecklist from "@/data/blogPosts/school-erp-pricing-india-checklist";
+import whatsappAlerts from "@/data/blogPosts/whatsapp-school-erp-parent-alerts";
+import payrollChecklist from "@/data/blogPosts/school-payroll-software-india-checklist";
 
 export type { BlogPost, BlogPostEntry };
 export type BlogListingPost = BlogPost & { slug: string };
@@ -34,6 +37,9 @@ const posts: BlogPostEntry[] = [
   aiEdu,
   kiduorbit,
   attendanceAlerts,
+  pricingChecklist,
+  whatsappAlerts,
+  payrollChecklist,
 ];
 
 /** Parse display dates like "January 8, 2026" for sorting (newest first). */
@@ -80,6 +86,9 @@ export const BLOG_COVER_BY_SLUG: Record<string, string> = {
   "ai-in-education-2026": "/images/blog/blog-kiduorbit-soon.png",
   "kiduorbit-predictive-analytics": "/images/blog/blog-kiduorbit-soon.png",
   "attendance-parent-alerts": "/images/blog/blog-attendance.png",
+  "school-erp-pricing-india-checklist": "/images/blog/blog-digitise.png",
+  "whatsapp-school-erp-parent-alerts": "/images/blog/blog-parent-comm.png",
+  "school-payroll-software-india-checklist": "/images/blog/blog-role-panels.png",
 };
 
 /** Browse tags per slug  shown on cards, filters, and article chrome. */
@@ -139,6 +148,9 @@ export const BLOG_TAGS_BY_SLUG: Record<string, string[]> = {
     "Next Phase",
   ],
   "attendance-parent-alerts": ["Attendance", "Alerts", "Parents", "Same Day"],
+  "school-erp-pricing-india-checklist": ["Pricing", "School ERP", "India 2026", "Checklist"],
+  "whatsapp-school-erp-parent-alerts": ["WhatsApp", "Parent Alerts", "School ERP", "Playbook"],
+  "school-payroll-software-india-checklist": ["Payroll", "HR", "School ERP", "Checklist"],
 };
 
 function enrich(entry: BlogPostEntry): BlogListingPost {

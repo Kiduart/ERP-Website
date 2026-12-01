@@ -181,3 +181,9 @@ From deep SEO codebase audit:
 6. Optional: Google Business Profile owner; PageSpeed mobile screenshots; any Ahrefs/Semrush login
 
 Phase 1 is in the repo. After deploy, resubmit sitemap; then continue Phase 2 (CTR).
+
+
+### Phase F3/F4 — Content + authority (2026-12-01)
+- GA4 race fixed: afterInteractive init + send_to; bootstrap via `?ga_key_events=1`
+- New guides: pricing checklist, WhatsApp alerts playbook, payroll checklist
+- Outreach pack: `docs/PHASE-F4-OUTREACH-WEEK1.md` + updated prospect tracker

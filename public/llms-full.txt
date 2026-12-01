@@ -100,3 +100,9 @@ Primary intent clusters:
 - Sitemap: https://www.kiduart.com/sitemap.xml
 - LLM quick summary: https://www.kiduart.com/llms.txt
 - This full file: https://www.kiduart.com/llms-full.txt
+
+
+## New F3 guides (2026-12-01)
+- https://www.kiduart.com/blog/school-erp-pricing-india-checklist
+- https://www.kiduart.com/blog/whatsapp-school-erp-parent-alerts
+- https://www.kiduart.com/blog/school-payroll-software-india-checklist

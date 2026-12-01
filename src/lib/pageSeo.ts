@@ -403,6 +403,21 @@ const BLOG_QUERY_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Student data management guide for schools: records structure, access control, class history, and operational workflows in a school ERP.",
   },
+  "school-erp-pricing-india-checklist": {
+    title: "School ERP Pricing in India 2026: Buyer Checklist | KIDUART",
+    description:
+      "School ERP pricing checklist for Indian schools: per-student quotes, implementation, WhatsApp/SMS costs, multi-campus licences, and demo proof points.",
+  },
+  "whatsapp-school-erp-parent-alerts": {
+    title: "WhatsApp School ERP Parent Alerts Playbook (India) | KIDUART",
+    description:
+      "Practical WhatsApp parent alerts playbook for Indian schools: Business number ownership, attendance/fee message types, and a 30-day rollout plan.",
+  },
+  "school-payroll-software-india-checklist": {
+    title: "School Payroll Software India Checklist | Leave + Payslips | KIDUART",
+    description:
+      "Checklist for Indian schools moving staff salary from spreadsheets to school payroll software: components, leave links, payslips, and demo script.",
+  },
 };
 
 export function blogPostPageSeo(

@@ -2,6 +2,7 @@ declare global {
   interface Window {
     gtag: (...args: any[]) => void;
     dataLayer: any[];
+    __kiduartGaReady?: boolean;
   }
 }
 
@@ -17,6 +18,8 @@ const KEY_EVENT_NAMES = {
   cta: "cta_click",
 } as const;
 
+const GA4_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_ID;
+
 export function useAnalytics() {
   const ensureGtag = () => {
     if (typeof window === "undefined") return false;
@@ -29,6 +32,11 @@ export function useAnalytics() {
     return true;
   };
 
+  const withSendTo = (payload: Record<string, unknown>) =>
+    GA4_MEASUREMENT_ID
+      ? { ...payload, send_to: GA4_MEASUREMENT_ID }
+      : payload;
+
   const trackEvent = (
     category: string,
     action: string,
@@ -36,11 +44,15 @@ export function useAnalytics() {
     extras: Record<string, unknown> = {},
   ) => {
     if (!ensureGtag()) return;
-    window.gtag("event", action, {
-      event_category: category,
-      event_label: label ?? "",
-      ...extras,
-    });
+    window.gtag(
+      "event",
+      action,
+      withSendTo({
+        event_category: category,
+        event_label: label ?? "",
+        ...extras,
+      }),
+    );
   };
 
   const trackCtaClick = (
@@ -56,18 +68,29 @@ export function useAnalytics() {
     });
   };
 
-  const trackLeadSubmit = ({ formId, method, pagePath, helpIntent }: LeadPayload) => {
+  const trackLeadSubmit = ({
+    formId,
+    method,
+    pagePath,
+    helpIntent,
+  }: LeadPayload) => {
     if (!ensureGtag()) return;
-    window.gtag("event", KEY_EVENT_NAMES.lead, {
-      event_category: "lead",
-      event_label: `${formId}_form_success`,
-      form_id: formId,
-      method: method ?? `${formId}_form`,
-      page_path: pagePath ?? (typeof window !== "undefined" ? window.location.pathname : ""),
-      help_intent: helpIntent ?? "",
-      currency: "INR",
-      value: 1,
-    });
+    window.gtag(
+      "event",
+      KEY_EVENT_NAMES.lead,
+      withSendTo({
+        event_category: "lead",
+        event_label: `${formId}_form_success`,
+        form_id: formId,
+        method: method ?? `${formId}_form`,
+        page_path:
+          pagePath ??
+          (typeof window !== "undefined" ? window.location.pathname : ""),
+        help_intent: helpIntent ?? "",
+        currency: "INR",
+        value: 1,
+      }),
+    );
   };
 
   // Backward-compatible alias used by existing demo form.
