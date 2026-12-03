@@ -124,8 +124,8 @@ const sections: LegalSection[] = [
   {
     title: "Intellectual Property",
     intro: [
-      "KIDUART and its licensors retain all rights, title, and interest in and to the Services, including software, code, workflows, designs, text, graphics, trademarks, service marks, documentation, and platform materials.",
-      "Customers retain ownership of Customer Data, subject to the rights granted to KIDUART to host, process, transmit, display, secure, and support that data for providing the Services.",
+      "Trevyk Technologies and its licensors retain all rights, title, and interest in and to KIDUART and the Services, including software, code, workflows, designs, text, graphics, trademarks, service marks, documentation, and platform materials.",
+      "Customers retain ownership of Customer Data, subject to the rights granted to Trevyk Technologies / KIDUART to host, process, transmit, display, secure, and support that data for providing the Services.",
     ],
   },
   {

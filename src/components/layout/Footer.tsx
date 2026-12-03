@@ -359,8 +359,8 @@ export function Footer() {
           <div className="flex flex-col gap-4 border-t border-brand-navy/[0.1] py-6 text-sm text-brand-navy/[0.65] sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1">
               <span>
-                &copy; {new Date().getFullYear()} KIDUART Inc. All rights
-                reserved.
+                &copy; {new Date().getFullYear()} Trevyk Technologies. All
+                rights reserved.
               </span>
               <span className="hidden text-brand-navy/25 sm:inline" aria-hidden="true">
                 ·
