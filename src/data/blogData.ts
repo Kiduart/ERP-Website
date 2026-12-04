@@ -17,6 +17,7 @@ import attendanceAlerts from "@/data/blogPosts/attendance-parent-alerts";
 import pricingChecklist from "@/data/blogPosts/school-erp-pricing-india-checklist";
 import whatsappAlerts from "@/data/blogPosts/whatsapp-school-erp-parent-alerts";
 import payrollChecklist from "@/data/blogPosts/school-payroll-software-india-checklist";
+import studentPortal from "@/data/blogPosts/student-self-service-portal-schools";
 
 export type { BlogPost, BlogPostEntry };
 export type BlogListingPost = BlogPost & { slug: string };
@@ -40,6 +41,7 @@ const posts: BlogPostEntry[] = [
   pricingChecklist,
   whatsappAlerts,
   payrollChecklist,
+  studentPortal,
 ];
 
 /** Parse display dates like "January 8, 2026" for sorting (newest first). */
@@ -89,6 +91,7 @@ export const BLOG_COVER_BY_SLUG: Record<string, string> = {
   "school-erp-pricing-india-checklist": "/images/blog/blog-digitise.png",
   "whatsapp-school-erp-parent-alerts": "/images/blog/blog-parent-comm.png",
   "school-payroll-software-india-checklist": "/images/blog/blog-role-panels.png",
+  "student-self-service-portal-schools": "/images/blog/blog-student-data.png",
 };
 
 /** Browse tags per slug  shown on cards, filters, and article chrome. */
@@ -151,6 +154,7 @@ export const BLOG_TAGS_BY_SLUG: Record<string, string[]> = {
   "school-erp-pricing-india-checklist": ["Pricing", "School ERP", "India 2026", "Checklist"],
   "whatsapp-school-erp-parent-alerts": ["WhatsApp", "Parent Alerts", "School ERP", "Playbook"],
   "school-payroll-software-india-checklist": ["Payroll", "HR", "School ERP", "Checklist"],
+  "student-self-service-portal-schools": ["Student Portal", "Self-Service", "School ERP", "India"],
 };
 
 function enrich(entry: BlogPostEntry): BlogListingPost {

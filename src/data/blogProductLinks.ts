@@ -63,6 +63,11 @@ export const BLOG_PRODUCT_LINKS: Record<string, { href: string; label: string }[
     { href: "/features/hr-and-staff-management/payroll", label: "Payroll" },
     { href: "/features/hr-and-staff-management", label: "HR & staff" },
   ],
+  "student-self-service-portal-schools": [
+    { href: "/platform/student", label: "Student portal" },
+    { href: "/platform/parent", label: "Parent portal" },
+    { href: "/demo", label: "Free demo" },
+  ],
 };
 
 const DEFAULT_LINKS = [

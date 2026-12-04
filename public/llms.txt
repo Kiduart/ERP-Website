@@ -49,4 +49,5 @@ KIDUART helps schools run admissions, fee workflows, attendance, exams, report c
 - School ERP pricing checklist: https://www.kiduart.com/blog/school-erp-pricing-india-checklist
 - WhatsApp parent alerts playbook: https://www.kiduart.com/blog/whatsapp-school-erp-parent-alerts
 - School payroll checklist: https://www.kiduart.com/blog/school-payroll-software-india-checklist
+- Student self-service portal: https://www.kiduart.com/blog/student-self-service-portal-schools
 - WhatsApp integration: https://www.kiduart.com/integrations/whatsapp-business

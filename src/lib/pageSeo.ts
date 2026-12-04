@@ -236,6 +236,30 @@ export function areaPageSeo(area: {
   summary: string;
 }): PageSeoHeadProps {
   const labelLower = area.label.toLowerCase();
+
+  if (area.slug === "finance-and-fee-management") {
+    return {
+      title: "Fees Collection Software for Schools in India | KIDUART",
+      description:
+        "Fees collection software inside school ERP: fee book, UPI/online payments, dues, receipts, and parent reminders from one ledger Indian schools can trust.",
+      path: "/features/finance-and-fee-management",
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
+      keywords:
+        "fees collection software, school fee collection software, online fee management system, school ERP fees India, KIDUART fees",
+    };
+  }
+  if (area.slug === "dashboard-and-insights") {
+    return {
+      title: "School ERP Dashboard & Insights for Principals | KIDUART",
+      description:
+        "School ERP dashboard for Indian schools: enrolment, fee collections, attendance, and operational insights without rebuilding spreadsheets every Monday.",
+      path: "/features/dashboard-and-insights",
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
+      keywords:
+        "school erp dashboard, school management dashboard, school insights software, principal dashboard school ERP, KIDUART",
+    };
+  }
+
   return {
     title: `${area.label} Module | School ERP Software India | KIDUART`,
     description: clampDescription(area.summary),
@@ -271,7 +295,7 @@ export function moduleFeaturePageSeo(params: {
       path: "/features/hr-and-staff-management/payroll",
       ogImage: `${SITE_ORIGIN}/images/banner/responsive/features-hero-1600.webp`,
       keywords:
-        "payroll software for schools, school payroll software, school HR payroll, KIDUART payroll",
+        "school payroll system, payroll software for schools, school payroll software, payroll for education, KIDUART payroll",
       ...(robots ? { robots } : {}),
     };
   }
@@ -367,27 +391,27 @@ export function integrationPageSeo(
 
 const BLOG_QUERY_SEO: Record<string, { title: string; description: string }> = {
   "top-10-school-mobile-apps-india-2026": {
-    title: "Best School Mobile Apps in India 2026 (Parent + Admin) | KIDUART",
+    title: "Best School Mobile App in India 2026 | Top Picks Compared | KIDUART",
     description:
-      "Best school mobile apps in India for 2026: parent alerts, attendance, fees, and admin workflows. Compare practical picks before you book a demo.",
+      "Looking for the best school mobile app in India? Compare parent + admin apps for alerts, fees, attendance, and daily school operations in 2026.",
   },
   "top-10-elearning-software-schools-india-2026": {
-    title: "Best eLearning Software for Indian Schools (2026 List) | KIDUART",
+    title: "eLearning Software for Schools in India (2026) | Top 10 | KIDUART",
     description:
-      "Best eLearning software for Indian schools in 2026: classroom delivery, assignments, parent visibility, and rollout checks principals can use.",
+      "eLearning software for schools in India: classroom delivery, assignments, parent visibility, and rollout checks. Practical 2026 comparison list.",
   },
   "top-10-school-management-software-india-2026": {
-    title: "Best School Management Software in India 2026 | Compared | KIDUART",
+    title: "School Management Software in India 2026 | Top 10 Compared | KIDUART",
     description:
-      "Best school management software in India (2026): fees, attendance, payroll, and parent updates compared. Use this checklist before choosing an ERP.",
+      "School management software in India compared for 2026: fees, attendance, payroll, and parent updates. See what principals should verify in a demo.",
   },
   "top-10-school-erp-india-2026": {
-    title: "Best School ERP in India 2026: Top Systems Compared | KIDUART",
+    title: "Top 10 School ERP Systems in India 2026 | Compared | KIDUART",
     description:
-      "Best school ERP systems in India for 2026: fees, attendance, report cards, parent communication, and rollout support. Practical comparison checklist.",
+      "Top school ERP systems in India for 2026: fees, attendance, report cards, parent communication, and rollout support. Buyer comparison checklist.",
   },
   "multi-campus-school-erp-india": {
-    title: "Multi Campus School ERP Software for India Trusts | KIDUART",
+    title: "Multi Campus School ERP Software | Trust Rollups India | KIDUART",
     description:
       "Multi campus school ERP software for Indian trusts: organisation rollups, campus isolation, and group reporting without merging every student record.",
   },
@@ -418,7 +442,51 @@ const BLOG_QUERY_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Checklist for Indian schools moving staff salary from spreadsheets to school payroll software: components, leave links, payslips, and demo script.",
   },
+  "student-self-service-portal-schools": {
+    title: "Student Self-Service Portal Software for Schools | KIDUART",
+    description:
+      "Student self-service portal software for Indian schools: timetable, homework, results, fees dues, and notices in one student login — without office queues.",
+  },
 };
+
+
+/** Role panel page, e.g. /platform/student */
+export function panelPageSeo(panel: {
+  slug: string;
+  label: string;
+  shortLabel: string;
+  summary: string;
+}): PageSeoHeadProps {
+  if (panel.slug === "student") {
+    return {
+      title: "Student Self-Service Portal Software for Schools | KIDUART",
+      description:
+        "Student self-service portal software for Indian schools: timetable, homework, results, fee dues, and notices in one student login. See the KIDUART student panel.",
+      path: "/platform/student",
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/platform-hero-1600.webp`,
+      keywords:
+        "student self-service portal software, student portal school ERP, school student login portal, student self service portal India, KIDUART student panel",
+    };
+  }
+  if (panel.slug === "parent") {
+    return {
+      title: "Parent Portal for Schools | Fees, Attendance & Notices | KIDUART",
+      description:
+        "Parent portal for Indian schools: fee dues, attendance alerts, notices, and academic updates in one login connected to your school ERP.",
+      path: "/platform/parent",
+      ogImage: `${SITE_ORIGIN}/images/banner/responsive/platform-hero-1600.webp`,
+      keywords:
+        "parent portal for schools, school parent app portal, parent login school ERP, KIDUART parent panel",
+    };
+  }
+  return {
+    title: `${panel.label} School ERP Dashboard | KIDUART`,
+    description: clampDescription(panel.summary),
+    path: `/platform/${panel.slug}`,
+    ogImage: `${SITE_ORIGIN}/images/banner/responsive/platform-hero-1600.webp`,
+    keywords: `${panel.shortLabel.toLowerCase()} dashboard school ERP, ${panel.label.toLowerCase()}, school management software ${panel.shortLabel.toLowerCase()} panel`,
+  };
+}
 
 export function blogPostPageSeo(
   slug: string,

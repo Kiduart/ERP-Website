@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { PageSeoHead } from "@/components/seo/PageSeoHead";
 import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
 import { SITE_ORIGIN } from "@/components/seo/PageSeoHead";
+import { panelPageSeo } from "@/lib/pageSeo";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/seoSchemas";
 import { BackgroundBlobs } from "@/components/animations/BackgroundBlobs";
 import { CtaSection } from "@/components/ui/CtaSection";
@@ -86,15 +87,13 @@ export default function PanelPage({
   return (
     <>
       <PageSeoHead
-        title={`${panel.label}  School ERP Dashboard | KIDUART`}
-        description={
-          panel.summary.length > 155
-            ? `${panel.summary.slice(0, 152)}...`
-            : panel.summary
-        }
-        path={`/platform/${panel.slug}`}
+        {...panelPageSeo({
+          slug: panel.slug,
+          label: panel.label,
+          shortLabel: panel.shortLabel,
+          summary: panel.summary,
+        })}
         ogImage={`${SITE_ORIGIN}${panel.image}`}
-        keywords={`${panel.shortLabel.toLowerCase()} dashboard school ERP, ${panel.label.toLowerCase()}, school management software ${panel.shortLabel.toLowerCase()} panel`}
       />
       <SchemaMarkup
         data={[
