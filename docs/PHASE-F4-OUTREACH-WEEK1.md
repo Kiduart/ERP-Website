@@ -163,9 +163,9 @@ KIDUART Team
 
 ## Daily execution checklist
 
-- [ ] Send Emails 1–3 (directories)
-- [ ] Submit GoodFirms/SoftwareWorld profile fields + screenshots
-- [ ] Send Emails 4–6 (editorial/resource)
-- [ ] Update `phase-e-prospect-tracker.csv` Status + FirstOutreachDate
-- [ ] Request indexing in GSC for the 3 new F3 URLs
+- [x] Send Emails 1–3 (directories) — Email 3 SoftwareWorld sent; Email 1 TechSuggest blocked (site unreachable); Email 2 GoodFirms account created (verify email pending on support@kiduart.com)
+- [ ] Submit GoodFirms/SoftwareWorld profile fields + screenshots — GoodFirms signup done; complete profile after email verify
+- [x] Send Emails 4–6 (editorial/resource) — Email 4 EdTechReview, Email 5 Entab (pr@entab.in), Email 6 SchoolReformer (contact form) all sent 2026-12-04
+- [x] Update `phase-e-prospect-tracker.csv` Status + FirstOutreachDate
+- [x] Request indexing in GSC for F3/updated URLs + sitemap resubmit (2026-12-04)
 - [ ] Log replies same day in tracker

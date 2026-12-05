@@ -32,6 +32,10 @@ const BLOG_SLUGS = [
   "fee-collection-upi-kiduart",
   "role-based-panels-school-erp",
   "school-software-security-checklist",
+  "school-erp-pricing-india-checklist",
+  "whatsapp-school-erp-parent-alerts",
+  "school-payroll-software-india-checklist",
+  "student-self-service-portal-schools",
 ];
 
 function priorityFor(path) {
@@ -45,6 +49,8 @@ function priorityFor(path) {
     path === "/platform" ||
     path === "/blog/multi-campus-school-erp-india" ||
     path === "/blog/top-10-school-management-software-india-2026" ||
+    path === "/blog/school-erp-pricing-india-checklist" ||
+    path === "/blog/student-self-service-portal-schools" ||
     path === "/integrations/whatsapp-business" ||
     path === "/features/hr-and-staff-management/payroll"
   ) {

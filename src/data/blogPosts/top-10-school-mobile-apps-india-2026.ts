@@ -10,6 +10,7 @@ export default post("top-10-school-mobile-apps-india-2026", {
     "Parents and teachers expect school updates on their phones  attendance, fees, and notices without a trip to the office. Here are ten mobile options Indian schools compare in 2026, ranked honestly.",
   ...STYLE.teal,
   relatedSlugs: [
+    "student-self-service-portal-schools",
     "parent-teacher-communication",
     "top-10-school-erp-india-2026",
     "attendance-parent-alerts",

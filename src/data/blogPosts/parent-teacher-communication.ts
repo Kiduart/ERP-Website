@@ -208,6 +208,7 @@ Schools that fix it choose channels honestly, target messages, tie fees and atte
 The goal is not zero phone calls. It is that when the phone rings, the conversation is worth everyone's time.`,
   relatedSlugs: [
     "attendance-parent-alerts",
+    "whatsapp-school-erp-parent-alerts",
     "school-erp-benefits",
     "student-data-management",
   ],

@@ -11,6 +11,7 @@ export default post("top-10-school-erp-india-2026", {
   ...STYLE.teal,
   relatedSlugs: [
     "top-10-school-management-software-india-2026",
+    "school-erp-pricing-india-checklist",
     "role-based-panels-school-erp",
     "school-erp-benefits",
   ],

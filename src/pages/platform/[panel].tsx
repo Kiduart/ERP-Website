@@ -9,6 +9,7 @@ import { panelPageSeo } from "@/lib/pageSeo";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/seoSchemas";
 import { BackgroundBlobs } from "@/components/animations/BackgroundBlobs";
 import { CtaSection } from "@/components/ui/CtaSection";
+import { CommercialPaths } from "@/components/seo/CommercialPaths";
 import { PageTransition, SectionReveal } from "@/components/ui/PageTransition";
 import { InView } from "@/components/ui/InView";
 import { Stagger } from "@/components/ui/Stagger";
@@ -358,6 +359,12 @@ export default function PanelPage({
                 <span />
               )}
             </div>
+          </div>
+        </section>
+
+        <section className="bg-brand-beige/30 px-4 py-10 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
+            <CommercialPaths current={`/platform/${panel.slug}`} />
           </div>
         </section>
 

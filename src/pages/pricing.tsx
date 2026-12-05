@@ -17,6 +17,7 @@ import { pricingPlans } from "@/data/pricing";
 import { pricingFaqs } from "@/data/pricingFaqs";
 import { AREA_NARRATIVES } from "@/data/productNarrative";
 import { MATRIX_CATEGORIES, MATRIX_TOTALS } from "@/data/featureMatrix";
+import { CommercialPaths } from "@/components/seo/CommercialPaths";
 
 const pricingAssurances = [
   "All logins included  staff, teachers, students, parents",
@@ -413,6 +414,12 @@ export default function Pricing({
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-beige/30 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <CommercialPaths current="/pricing" />
         </div>
       </section>
 

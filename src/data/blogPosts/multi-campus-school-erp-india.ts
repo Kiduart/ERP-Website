@@ -179,6 +179,7 @@ See it in the product: [organisation management](/features/organization-manageme
   relatedSlugs: [
     "role-based-panels-school-erp",
     "school-erp-benefits",
+    "whatsapp-school-erp-parent-alerts",
     "top-10-school-erp-india-2026",
   ],
 });

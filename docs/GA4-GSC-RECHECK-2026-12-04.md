@@ -42,8 +42,9 @@ Do not optimize for Singapore session volume.
 3. High-imp 0-CTR blogs → CTR wave-3 titles matching exact GSC wording
 4. `school erp dashboard` / payroll system keywords reinforced
 
-## Still blocked without ops
+## Post-deploy ops (done 2026-12-04 evening)
 
-1. Mark GA key events after `?ga_key_events=1` bootstrap
-2. Send Phase F4 outreach (links still 21, almost all trevyk.in)
-3. Request indexing for new/updated URLs in GSC
+1. GA key events: bootstrap + `cta_click` / `generate_lead` marked
+2. GSC: indexing requested for F3/updated URLs; sitemap resubmitted
+3. F4 outreach: EdTechReview, SoftwareWorld, Entab emailed; SchoolReformer contact form submitted; GoodFirms vendor signup pending email verify on `support@kiduart.com`; TechSuggest unreachable
+4. Extra SEO ship-ready: sitemap BLOG_SLUGS + CommercialPaths + relatedSlugs + llms-full student guide (needs redeploy)

@@ -203,6 +203,7 @@ Mark attendance once in KIDUART. Let same-day alerts reach parents on SMS, Whats
 That is not futuristic AI. It is operational reliability  and it changes gate conversations within a term when done properly.`,
   relatedSlugs: [
     "parent-teacher-communication",
+    "whatsapp-school-erp-parent-alerts",
     "school-erp-benefits",
     "fee-collection-upi-kiduart",
   ],

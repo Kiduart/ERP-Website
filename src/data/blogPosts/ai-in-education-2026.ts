@@ -222,6 +222,7 @@ The useful part of AI in education is not flashy. It is quieter fee weeks, earli
   relatedSlugs: [
     "kiduorbit-predictive-analytics",
     "school-erp-benefits",
+    "top-10-school-mobile-apps-india-2026",
     "digital-transformation-schools",
   ],
 });

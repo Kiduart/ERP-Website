@@ -138,6 +138,8 @@ That is the realistic promise of a modern school ERP. Not transformation overnig
   relatedSlugs: [
     "top-10-school-erp-india-2026",
     "digital-transformation-schools",
+    "school-payroll-software-india-checklist",
+    "top-10-school-mobile-apps-india-2026",
     "attendance-parent-alerts",
   ],
 });

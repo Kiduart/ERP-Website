@@ -6,6 +6,8 @@ import { useAnalytics } from "@/hooks/useAnalytics";
 export const COMMERCIAL_PATHS = [
   { href: "/features", label: "School ERP features" },
   { href: "/blog/multi-campus-school-erp-india", label: "Multi-campus school ERP" },
+  { href: "/blog/student-self-service-portal-schools", label: "Student self-service portal" },
+  { href: "/blog/school-erp-pricing-india-checklist", label: "School ERP pricing checklist" },
   { href: "/integrations/whatsapp-business", label: "WhatsApp integration" },
   { href: "/features/hr-and-staff-management/payroll", label: "School payroll" },
   { href: "/demo", label: "Free demo" },

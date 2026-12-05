@@ -218,6 +218,7 @@ That is not the flashiest transformation narrative. It is the one office teams s
   relatedSlugs: [
     "school-erp-benefits",
     "student-data-management",
+    "top-10-elearning-software-schools-india-2026",
     "top-10-school-erp-india-2026",
   ],
 });

@@ -10,6 +10,7 @@ export default post("top-10-school-management-software-india-2026", {
     "School management software should cut duplicate data entry, calm fee weeks, and give every role the right screen. Here are ten options Indian schools are comparing in 2026  plus how to evaluate them fairly.",
   ...STYLE.navy,
   relatedSlugs: [
+    "student-self-service-portal-schools",
     "multi-campus-school-erp-india",
     "fee-collection-upi-kiduart",
     "digital-transformation-schools",
